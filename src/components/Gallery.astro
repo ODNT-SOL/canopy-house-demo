@@ -1,0 +1,147 @@
+---
+// Gallery.astro — Masonry editorial grid
+---
+<section class="gallery" id="gallery">
+  <div class="gallery__header">
+    <span class="label">Gallery</span>
+    <h2 class="headline gallery__title">
+      The place<br />in <em>light</em>
+    </h2>
+  </div>
+
+  <div class="gallery__grid">
+    <div class="gallery__item gallery__item--tall">
+      <img
+        src="https://images.unsplash.com/photo-1510798831971-661eb04b3739?w=800&q=85"
+        alt="Morning light through canopy — bedroom window"
+      />
+    </div>
+    <div class="gallery__item">
+      <img
+        src="https://images.unsplash.com/photo-1493809842364-78817add7ffb?w=800&q=85"
+        alt="Copper soaking tub, forest view"
+      />
+    </div>
+    <div class="gallery__item gallery__item--wide">
+      <img
+        src="https://images.unsplash.com/photo-1602002418816-5c0aeef426aa?w=1200&q=85"
+        alt="Terrace at dusk, meadow in background"
+      />
+    </div>
+    <div class="gallery__item">
+      <img
+        src="https://images.unsplash.com/photo-1584132965024-5b8c8f0c7b21?w=800&q=85"
+        alt="Handcrafted cedar furniture in room"
+      />
+    </div>
+    <div class="gallery__item gallery__item--tall">
+      <img
+        src="https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=800&q=85"
+        alt="Mountain view from terrace — early morning"
+      />
+    </div>
+    <div class="gallery__item">
+      <img
+        src="https://images.unsplash.com/photo-1578683010236-d716f9a3f461?w=800&q=85"
+        alt="Breakfast spread — seasonal and local"
+      />
+    </div>
+    <div class="gallery__item gallery__item--wide">
+      <img
+        src="https://images.unsplash.com/photo-1542314831-068cd1dbfeeb?w=1200&q=85"
+        alt="Main lodge exterior — evening, warm lights in windows"
+      />
+    </div>
+    <div class="gallery__item">
+      <img
+        src="https://images.unsplash.com/photo-1571896349842-33c89424de2d?w=800&q=85"
+        alt="Fire pit area — forest clearing at night"
+      />
+    </div>
+  </div>
+
+  <p class="gallery__caption">
+    Photography by Rikki S. — captured across four seasons at The Canopy House
+  </p>
+</section>
+
+<style>
+.gallery {
+  background: var(--cream-dark);
+  padding: var(--space-2xl) 0;
+}
+
+.gallery__header {
+  max-width: 1200px;
+  margin: 0 auto 4rem;
+  padding: 0 2rem;
+}
+
+.gallery__title {
+  margin-top: 1rem;
+  color: var(--ink);
+}
+
+.gallery__title em {
+  font-style: italic;
+  color: var(--green);
+}
+
+/* Masonry-style grid using CSS columns */
+.gallery__grid {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 0 2rem;
+  columns: 3;
+  column-gap: 1rem;
+}
+
+.gallery__item {
+  break-inside: avoid;
+  margin-bottom: 1rem;
+  overflow: hidden;
+  position: relative;
+}
+
+.gallery__item img {
+  width: 100%;
+  display: block;
+  transition: transform 0.6s ease;
+}
+
+.gallery__item:hover img {
+  transform: scale(1.04);
+}
+
+/* Grid area variations — achieved through inline styles in parent where needed */
+.gallery__item--tall {
+  /* Tall items get natural height from image */
+}
+
+.gallery__item--wide {
+  /* Wide items span in column layout */
+}
+
+.gallery__caption {
+  max-width: 1200px;
+  margin: 3rem auto 0;
+  padding: 0 2rem;
+  font-family: var(--serif);
+  font-size: 0.85rem;
+  font-style: italic;
+  color: var(--green-mid);
+  text-align: center;
+}
+
+@media (max-width: 1024px) {
+  .gallery__grid {
+    columns: 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .gallery__grid {
+    columns: 1;
+  }
+}
+</style>
